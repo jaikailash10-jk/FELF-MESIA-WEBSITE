@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Media Shelf — Games, Books & Movies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>My Media Shelf</h1>
+        <p>Curated games, books, and movies — self-managed personal media hub</p>
+      </div>
+      <div class="controls-bar">
+        <button id="toggleManageBtn" class="primary" type="button">Manage Shelf</button>
+        <button id="exportJsonBtn" type="button">Export JSON</button>
+        <button id="resetSampleBtn" type="button">Reset Sample</button>
+      </div>
+    </header>
+
+    <section id="managerPanel" class="manager-panel" aria-label="Manage Media Items">
+      <div class="manager-header">
+        <h2 id="formTitle">Add New Media Item</h2>
+        <button id="cancelEditBtn" type="button" style="display: none;">Cancel Edit</button>
+      </div>
+      <form id="mediaForm">
+        <div class="form-grid">
+          <input type="text" id="titleInput" placeholder="Title (e.g., Dune, Hades II)" required />
+          <select id="typeInput" aria-label="Media Type">
+            <option value="game">Game</option>
+            <option value="book">Book</option>
+            <option value="movie">Movie</option>
+          </select>
+          <input type="text" id="creatorInput" placeholder="Creator / Author / Director" />
+          <select id="statusInput" aria-label="Status">
+            <option value="Completed">Completed</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Queued">Queued</option>
+          </select>
+          <input type="number" id="ratingInput" min="0" max="10" step="0.5" placeholder="Rating (0-10)" />
+          <textarea id="notesInput" placeholder="Short review, takeaway, or why visitors should check it out..."></textarea>
+        </div>
+        <button type="submit" class="primary" id="submitBtn">Save Item</button>
+      </form>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Filter by Media Type">
+        <button class="active-tab" data-filter="all" type="button">All</button>
+        <button data-filter="game" type="button">Games</button>
+        <button data-filter="book" type="button">Books</button>
+        <button data-filter="movie" type="button">Movies</button>
+      </div>
+      <input type="search" id="searchInput" class="search-box" placeholder="Search title, creator, or notes..." />
+    </div>
+
+    <main id="mediaGrid" class="grid"></main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
